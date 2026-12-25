@@ -144,13 +144,13 @@ def lire_chaines():
     if len(chaines) < 20:
         raise ValueError(f"seulement {len(chaines)} chaînes trouvées")
     for f in chaines.values():
-        # Certaines chaînes sport ont deux numéros (14 et 101) : on garde celui du bloc sport.
+        # Certaines chaînes sport ont deux numéros (14 et 101, 264 et 351) : on garde celui
+        # du bloc sport, toujours le plus grand.
         numeros = f.pop("numeros")
-        hauts = [n for n in numeros if n >= 100]
-        f["nr"] = min(hauts) if f["g"] != "algemeen" and hauts else min(numeros)
+        f["nr"] = max(numeros) if f["g"] == "pickx" else min(numeros)
     # La même chaîne existe parfois en plusieurs exemplaires : on n'en montre qu'un.
     uniques = {}
-    for canal, f in sorted(chaines.items(), key=lambda c: (c[1]["g"] == "pickx" and c[1]["nr"] < 100, c[1]["nr"])):
+    for canal, f in sorted(chaines.items(), key=lambda c: -c[1]["nr"] if c[1]["g"] == "pickx" else c[1]["nr"]):
         uniques.setdefault((f["n"], f["l"]), canal)
     return {canal: chaines[canal] for canal in uniques.values()}
 
