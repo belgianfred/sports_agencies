@@ -1,28 +1,23 @@
 Page du guide : code 200 | adresse finale https://tv.pickx.be/nl/televisie/tv-gids
 Titre : TV Gids van vandaag & morgen | Pickx Proximus
-Chaîne cherchée : VRT 1 | réponses reçues : 26
-Chaîne cherchée : VTM 2 | réponses reçues : 26
-Chaîne cherchée : Eurosport 1 N | réponses reçues : 27
-Chaîne cherchée : Pickx+ Sports 1 N | réponses reçues : 29
-Chaîne cherchée : DAZN Pro League 1 N | réponses reçues : 30
+Chaîne cherchée : VRT 1 | réponses reçues : 21
+Chaîne cherchée : VTM 2 | réponses reçues : 21
+Chaîne cherchée : Eurosport 1 N | réponses reçues : 22
+Chaîne cherchée : Pickx+ Sports 1 N | réponses reçues : 24
+Chaîne cherchée : DAZN Pro League 1 N | réponses reçues : 25
 
 === Adresses de données ===
 200 GET https://assets.pickx.be/static/proximus/scrubber/config.json | 304 octets | 1 programmes
-200 GET https://cdn.cookielaw.org/consent/e581b9c0-d1ee-4261-9da3-1a10f7b42359/e581b9c0-d1ee-4261-9da3-1a10f7b42359.json | 3769 octets | 0 programmes
-200 GET https://geolocation.onetrust.com/cookieconsentpub/v1/geo/location | 65 octets | 0 programmes
-200 GET https://cdn.cookielaw.org/consent/e581b9c0-d1ee-4261-9da3-1a10f7b42359/214fc32f-487f-46f5-b76e-976ba2a665de/nl.json | 108154 octets | 0 programmes
-200 GET https://cdn.cookielaw.org/scripttemplates/202211.1.0/assets/otFlat.json | 13178 octets | 0 programmes
-200 GET https://cdn.cookielaw.org/scripttemplates/202211.1.0/assets/v2/otPcCenter.json | 62228 octets | 0 programmes
-200 GET https://smetrics.proximus.be/id?d_visid_ver=5.5.0&d_fieldgroup=A&mcorgid=84930DFF561D0A627F000101%40AdobeOrg&mid=91052823437308150967666590408565046434&ts=1798201825019 | 48 octets | 0 programmes
+200 GET https://smetrics.proximus.be/id?d_visid_ver=5.5.0&d_fieldgroup=A&mcorgid=84930DFF561D0A627F000101%40AdobeOrg&mid=81290836215746466445290285384218011180&ts=1798203809218 | 48 octets | 0 programmes
 401 GET https://tv.pickx.be/api/auth/sub-account | 58 octets | 0 programmes
 200 GET https://tv.pickx.be/api/auth/session | 2 octets | 0 programmes
 200 GET https://tv.pickx.be/api/session-id | 52 octets | 0 programmes
 200 GET https://tv.pickx.be/api/pages?lang=nl | 1615 octets | 0 programmes
 200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/CONFIG/APP | 2389 octets | 0 programmes
-200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/MENU/menu | 1633 octets | 0 programmes
 200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/CONFIG/SERVERS?status=ACTIVE | 13593 octets | 0 programmes
+200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/MENU/menu | 1633 octets | 0 programmes
 200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/TRAY/LIVECHANNELS?filter_regionId=4&filter_technicalPackages=136%2C145%2C154%2C160%2C193%2C196%2C214%2C217%2C223%2C226%2C232&filter_isAdult=false&from=0&sortOrder=asc | 294300 octets | 100 programmes
-200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/TRAY/EPG?filter_startTime=1798153200000&filter_endTime=1798239599999&filter_channelIds=1147&metasubset=epg_small | 33305 octets | 22 programmes
+200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/TRAY/EPG?filter_startTime=1798153200000&filter_endTime=1798239599999&filter_channelIds=1144&metasubset=epg_small | 83469 octets | 57 programmes
 
 === Guide TV : 17 réponses avec des programmes ===
 - GET https://assets.pickx.be/static/proximus/scrubber/config.json
@@ -32,7 +27,7 @@ Chaîne cherchée : DAZN Pro League 1 N | réponses reçues : 30
 - GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/TRAY/LIVECHANNELS?filter_regionId=4&filter_technicalPackages=136%2C145%2C154%2C160%2C193%2C196%2C214%2C217%2C223%2C226%2C232&filter_isAdult=false&from=0&sortOrder=asc
   En-têtes utilisés (noms seulement) : accept-language, content-type, referer, restful, sec-ch-ua, sec-ch-ua-mobile, sec-ch-ua-platform, user-agent, x-pxtv-profileid, x-pxtv-sessionid, x-pxtv-version
   Exemple : {"channelId": 1144, "contentType": "LIVE", "externalId": "NTV1144", "orderId": 251, "defaultChannelNumber": 251, "channelName": "VRT 1", "callLetter": "CL0007", "channelType": "LIVE", "channelLanguage": "nld", "broadcasterName": "", "isAdult": false, "isRecordable": true, "isActive": true, "isADVAllowed": true, "isIndividualCopy": false, "isStartover": true, "allowCPVR": false, "disallowBasicDTV": false, "isCpvrSkipModeEnabled": false, "isFirstTunedChannel": false, "isUnicastChannel": true, "isChannelLocked": false, "isNPVRTrickPlayEnabled": true, "isCatchUp": true, "isTimeshift": true, "isNPVRSkipJumpEnabled": false, "isSOTVTrickplayEnabled ": false, "isBlackoutOnGeoLocation": false, "isNotAvailableOutOfHome": false, "isRecordingNotAvailableOutOfHome": false, "isGeofenced": false, "geoFencedZipCodes": [], "isCopyProtected": false, "channelCollector": {"callLetter": "CL0007", "channelRefNumber": "1144", "dmaMarketRank": 0, "isChannelObserved": false, "isEnabled": true, "channelCollectorSecurity": []}, "extendedMetadata": {"alternateNames": "vrt,brtn", "BEPexternalId": "UID50037,UID50208", "targetADVInactivityPeriod": 36, "mappedBEPUIDs": {"HD_IPTV": "UID50208", "SD_IPTV": "UID50037"}, "shortName": "VRT1", "distributionNetworks": "PXS,BTV", "isTargetADVEnabled": "Y"}}
-  Relecture sans navigateur : échec, <urlopen error timed out>
+  Relecture sans navigateur : code 200 | 100 programmes
 
 === Catégories trouvées sur 546 programmes ===
 77 x .subcategory = Sports
