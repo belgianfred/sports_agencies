@@ -1,0 +1,60 @@
+Page du guide : code 200 | adresse finale https://tv.pickx.be/nl/televisie/tv-gids
+Titre : TV Gids van vandaag & morgen | Pickx Proximus
+Chaîne cherchée : VRT 1 | réponses reçues : 25
+Chaîne cherchée : VTM 2 | réponses reçues : 25
+Chaîne cherchée : Eurosport 1 N | réponses reçues : 26
+Chaîne cherchée : Pickx+ Sports 1 N | réponses reçues : 28
+Chaîne cherchée : DAZN Pro League 1 N | réponses reçues : 29
+
+=== Adresses de données ===
+200 GET https://cdn.cookielaw.org/consent/e581b9c0-d1ee-4261-9da3-1a10f7b42359/e581b9c0-d1ee-4261-9da3-1a10f7b42359.json | 3769 octets | 0 programmes
+200 GET https://cdn.cookielaw.org/consent/e581b9c0-d1ee-4261-9da3-1a10f7b42359/214fc32f-487f-46f5-b76e-976ba2a665de/nl.json | 108154 octets | 0 programmes
+200 GET https://cdn.cookielaw.org/scripttemplates/202211.1.0/assets/otFlat.json | 13178 octets | 0 programmes
+200 GET https://cdn.cookielaw.org/scripttemplates/202211.1.0/assets/v2/otPcCenter.json | 62228 octets | 0 programmes
+200 GET https://smetrics.proximus.be/id?d_visid_ver=5.5.0&d_fieldgroup=A&mcorgid=84930DFF561D0A627F000101%40AdobeOrg&mid=49702935318430940168604894900005086414&ts=1798199920795 | 48 octets | 0 programmes
+200 GET https://tv.pickx.be/api/auth/session | 2 octets | 0 programmes
+401 GET https://tv.pickx.be/api/auth/sub-account | 58 octets | 0 programmes
+200 GET https://assets.pickx.be/static/proximus/scrubber/config.json | 304 octets | 1 programmes
+200 GET https://tv.pickx.be/api/session-id | 52 octets | 0 programmes
+200 GET https://tv.pickx.be/api/pages?lang=nl | 1615 octets | 0 programmes
+200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/TRAY/LIVECHANNELS?filter_regionId=4&filter_technicalPackages=136%2C145%2C154%2C160%2C193%2C196%2C214%2C217%2C223%2C226%2C232&filter_isAdult=false&from=0&sortOrder=asc | 294300 octets | 100 programmes
+200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/CONFIG/APP | 2389 octets | 0 programmes
+200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/CONFIG/SERVERS?status=ACTIVE | 13593 octets | 0 programmes
+200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/MENU/menu | 1633 octets | 0 programmes
+200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/TRAY/EPG?filter_startTime=1798153200000&filter_endTime=1798239599999&filter_channelIds=1144&metasubset=epg_small | 83401 octets | 57 programmes
+
+=== Guide TV : 17 réponses avec des programmes ===
+- GET https://assets.pickx.be/static/proximus/scrubber/config.json
+  En-têtes utilisés (noms seulement) : accept-language, referer, sec-ch-ua, sec-ch-ua-mobile, sec-ch-ua-platform, user-agent
+  Exemple : {"name": "Christmas", "startDate": "2026-12-07T00:00:00.000", "endDate": "2027-01-05T23:59:59.999", "default": "christmas.3cb62aca2594.png"}
+  Relecture sans navigateur : code 200 | 1 programmes
+- GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/TRAY/LIVECHANNELS?filter_regionId=4&filter_technicalPackages=136%2C145%2C154%2C160%2C193%2C196%2C214%2C217%2C223%2C226%2C232&filter_isAdult=false&from=0&sortOrder=asc
+  En-têtes utilisés (noms seulement) : accept-language, content-type, referer, restful, sec-ch-ua, sec-ch-ua-mobile, sec-ch-ua-platform, user-agent, x-pxtv-profileid, x-pxtv-sessionid, x-pxtv-version
+  Exemple : {"channelId": 1144, "contentType": "LIVE", "externalId": "NTV1144", "orderId": 251, "defaultChannelNumber": 251, "channelName": "VRT 1", "callLetter": "CL0007", "channelType": "LIVE", "channelLanguage": "nld", "broadcasterName": "", "isAdult": false, "isRecordable": true, "isActive": true, "isADVAllowed": true, "isIndividualCopy": false, "isStartover": true, "allowCPVR": false, "disallowBasicDTV": false, "isCpvrSkipModeEnabled": false, "isFirstTunedChannel": false, "isUnicastChannel": true, "isChannelLocked": false, "isNPVRTrickPlayEnabled": true, "isCatchUp": true, "isTimeshift": true, "isNPVRSkipJumpEnabled": false, "isSOTVTrickplayEnabled ": false, "isBlackoutOnGeoLocation": false, "isNotAvailableOutOfHome": false, "isRecordingNotAvailableOutOfHome": false, "isGeofenced": false, "geoFencedZipCodes": [], "isCopyProtected": false, "channelCollector": {"callLetter": "CL0007", "channelRefNumber": "1144", "dmaMarketRank": 0, "isChannelObserved": false, "isEnabled": true, "channelCollectorSecurity": []}, "extendedMetadata": {"alternateNames": "vrt,brtn", "BEPexternalId": "UID50037,UID50208", "targetADVInactivityPeriod": 36, "mappedBEPUIDs": {"HD_IPTV": "UID50208", "SD_IPTV": "UID50037"}, "shortName": "VRT1", "distributionNetworks": "PXS,BTV", "isTargetADVEnabled": "Y"}}
+  Relecture sans navigateur : code 200 | 100 programmes
+
+=== Catégories trouvées sur 546 programmes ===
+77 x .subcategory = Sports
+76 x .subcategory = Kids
+54 x .subcategory = Serie
+45 x .subcategory = Show
+28 x .subcategory = Music
+26 x .subcategory = Other
+14 x .subcategory = News
+9 x .subcategory = Movies
+9 x .subcategory = Magazine
+8 x .subcategory = Advertising
+5 x .subcategory = Documentary
+
+=== Sport et direct ===
+{"airingEndTime": 1798213500000, "airingStartTime": 1798200900000, "contentId": 40917082, "contentType": "PROGRAM", "copyProtections": [{"securityCode": "01", "securityOption": "00000000"}, {"securityCode": "02", "securityOption": "00000001"}, {"securityCode": "03", "securityOption": "00000000"}, {"securityCode": "04", "securityOption": "00000001"}], "duration": 12600, "extendedMetadata": {"cuTV_BlacklistDelay": 0, "cuTV_BlacklistGracePeriod": 0, "cuTV_IsBlacklisted": false, "images": {"landscapeBackground": "250_250_F0DF4BA207BBA02B04DD07996168382B.jpg", "landscapePoster": "250_250_F0DF4BA207BBA02B04DD07996168382B.jpg"}, "supportForHearingImpaired": false, "supportForVisuallyImpaired": fals
+{"airingEndTime": 1798213500000, "airingStartTime": 1798200900000, "contentId": 40917142, "contentType": "PROGRAM", "copyProtections": [{"securityCode": "01", "securityOption": "00000000"}, {"securityCode": "02", "securityOption": "00000001"}, {"securityCode": "03", "securityOption": "00000000"}, {"securityCode": "04", "securityOption": "00000001"}], "duration": 12600, "extendedMetadata": {"cuTV_BlacklistDelay": 0, "cuTV_BlacklistGracePeriod": 0, "cuTV_IsBlacklisted": false, "images": {"landscapeBackground": "250_250_F0DF4BA207BBA02B04DD07996168382B.jpg", "landscapePoster": "250_250_F0DF4BA207BBA02B04DD07996168382B.jpg"}, "supportForHearingImpaired": false, "supportForVisuallyImpaired": fals
+{"airingEndTime": 1798218240000, "airingStartTime": 1798216800000, "contentId": 40898293, "contentType": "PROGRAM", "copyProtections": [{"securityCode": "01", "securityOption": "00000000"}, {"securityCode": "02", "securityOption": "00000001"}, {"securityCode": "03", "securityOption": "00000000"}, {"securityCode": "04", "securityOption": "00000001"}], "duration": 1440, "extendedMetadata": {"cuTV_BlacklistDelay": 604800, "cuTV_BlacklistGracePeriod": 900, "cuTV_IsBlacklisted": false, "images": {"landscapeBackground": "250_250_C11FF25D5B83EE6B690AE17D1817E3CB.jpg", "landscapePoster": "250_250_C11FF25D5B83EE6B690AE17D1817E3CB.jpg"}, "supportForHearingImpaired": true, "supportForVisuallyImpaired":
+{"allowCPVR": false, "broadcasterName": "", "callLetter": "CL0060", "channelCollector": {"callLetter": "CL0060", "channelCollectorSecurity": [], "channelRefNumber": "1087", "dmaMarketRank": 0, "isChannelObserved": false, "isEnabled": true}, "channelId": 1087, "channelLanguage": "fra", "channelName": "Eurosport 1 F", "channelType": "LIVE", "contentType": "LIVE", "defaultChannelNumber": 130, "disallowBasicDTV": false, "extendedMetadata": {"BEPexternalId": "UID50077,UID50212", "distributionNetworks": "PXS,TGO,BTV", "mappedBEPUIDs": {"HD_IPTV": "UID50212", "SD_IPTV": "UID50077"}, "shortName": "EuSp1F", "targetADVInactivityPeriod": 0}, "externalId": "NTV1087", "geoFencedZipCodes": [], "isADVAllow
+{"allowCPVR": false, "broadcasterName": "", "callLetter": "CL0094", "channelCollector": {"callLetter": "CL0094", "channelCollectorSecurity": [], "channelRefNumber": "1221", "dmaMarketRank": 0, "isChannelObserved": false, "isEnabled": true}, "channelId": 1221, "channelLanguage": "nld", "channelName": "Eurosport 2 N", "channelType": "LIVE", "contentType": "LIVE", "defaultChannelNumber": 381, "disallowBasicDTV": false, "extendedMetadata": {"BEPexternalId": "UID2358,UID50269", "distributionNetworks": "PXS,BTV", "mappedBEPUIDs": {"HD_IPTV": "UID2358", "SD_IPTV": "UID50269"}, "shortName": "EuSp2N", "targetADVInactivityPeriod": 0}, "externalId": "NTV1221", "geoFencedZipCodes": [], "isADVAllowed": t
+{"allowCPVR": false, "broadcasterName": "", "callLetter": "CL0095", "channelCollector": {"callLetter": "CL0095", "channelCollectorSecurity": [], "channelRefNumber": "1088", "dmaMarketRank": 0, "isChannelObserved": false, "isEnabled": true}, "channelId": 1088, "channelLanguage": "fra", "channelName": "Eurosport 2 F", "channelType": "LIVE", "contentType": "LIVE", "defaultChannelNumber": 131, "disallowBasicDTV": false, "extendedMetadata": {"BEPexternalId": "UID2357,UID50090", "distributionNetworks": "PXS,TGO,BTV", "mappedBEPUIDs": {"HD_IPTV": "UID2357", "SD_IPTV": "UID50090"}, "shortName": "EuSp2F", "targetADVInactivityPeriod": 0}, "externalId": "NTV1088", "geoFencedZipCodes": [], "isADVAllowed
+{"allowCPVR": false, "broadcasterName": "", "callLetter": "CL1054", "channelCollector": {"callLetter": "CL1054", "channelCollectorSecurity": [], "channelRefNumber": "1220", "dmaMarketRank": 0, "isChannelObserved": false, "isEnabled": true}, "channelId": 1220, "channelLanguage": "nld", "channelName": "Eurosport 1 N", "channelType": "LIVE", "contentType": "LIVE", "defaultChannelNumber": 380, "disallowBasicDTV": false, "extendedMetadata": {"BEPexternalId": "UID50094,UID50210", "distributionNetworks": "PXS,BTV", "mappedBEPUIDs": {"HD_IPTV": "UID50210", "SD_IPTV": "UID50094"}, "shortName": "EuSp1N", "targetADVInactivityPeriod": 0}, "externalId": "NTV1220", "geoFencedZipCodes": [], "isADVAllowed":
+
+=== Liste des chaînes ===
+GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/TRAY/LIVECHANNELS?filter_regionId=4&filter_technicalPackages=136%2C145%2C154%2C160%2C193%2C196%2C214%2C217%2C223%2C226%2C232&filter_isAdult=false&from=0&sortOrder=asc
+  Extrait : in-eu", "isStartOver": true, "isCatchUp": true}, "unicast": {"accessUrl": "https://replayott.cdi.streaming.proximustv.be/sdash/LIVE$OTT243082/index.mpd,pxtoken=***"}}], "regions": [{"regionId": 4, "regionalChannelNumber": 122, "isDefault": false}], "technicalPackages": [{"packageId": "19"}, {"packageId": "139"}, {"packageId": "154"}, {"packageId": "205"}, {"packageId": "220"}, {"packageId": "229"}, {"packageId": "235"}, {"packageId": "238"}, {"packageId": "241"}]}, {"id": "1220", "layout": "CHANNEL_ITEM", "actions": [], "metadata": {"channelId": 1220, "contentType": "LIVE", "externalId": "NTV1220", "orderId": 380, "defaultChannelNumber": 380, "channelName": "Eurosport 1 N", "callLetter": "CL1054", "channelType": "LIVE", "channelLanguage": "nld", "broadcasterName": "", "isAdult": false, "isRecordable": true, "isActive": true, "isADVAllowed": true, "isIndividualCopy": false, "isStartover": true, "allowCPVR": false, "disallowBasicDTV": false, "isCpvrSkipModeEnabled": false, "isFirstTunedChannel": false, "isUnicastChannel": true, "isChannelLocked": false, "isNPVRTrickPlayEnabled": true, "isCatchUp": true, "isTimeshift": true, "isNPVRSkipJumpEnabled": false, "isSOTVTrickplayEnabled ": false, "isBlackoutOnGeoLocation": false, "isNotAvailableOutOfHome": false, "isRecordingNotAvailableOutOfHome": false, "isGeofenced": false, "geoFencedZipCodes": [], "is
