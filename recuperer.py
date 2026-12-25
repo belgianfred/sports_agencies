@@ -33,7 +33,13 @@ MOIS = {m: i for i, m in enumerate(
     "oktober november december".split(), 1)}
 LANGUES = {"nld": "NL", "dut": "NL", "fra": "FR", "fre": "FR", "eng": "EN", "deu": "DE",
            "ger": "DE", "ita": "IT", "spa": "ES", "por": "PT", "ara": "AR", "tur": "TR"}
-AUTRES_SPORT = re.compile(r"eurosport|sport 10|motorvision|automoto|w-sport|horse|extreme sports", re.I)
+# Chaînes de rediffusions ou de remplissage : masquées au départ dans la page.
+AUTRES_SPORT = re.compile(r"eurosport|sport 10|motorvision|automoto|w-sport|horse|extreme sports|"
+                          r"inplus|plattelands|myzen", re.I)
+RESUMES = re.compile(r"samenvatting|jaaroverzicht|highlights|hoogtepunten|\bbest of\b|matchdag|weekly|"
+                     r"match of the day|final score|\bpodcast\b|\br[ée]sum[ée]", re.I)
+FITNESS = re.compile(r"nederland in beweging|yoga|fitness|sport [àa] la maison|aerobic|pilates", re.I)
+MAGAZINES = "Samenvattingen en magazines"
 RADIO = re.compile(r"\bradio\b|studio brussel|\bklara\b|\bmnm\b|classic 21|musiq|vivacit|la premi[eè]re|"
                    r"\bnostalgie\b|\bjoe\b|\btopradio\b|\bnrj\b|\bfun\b", re.I)
 
@@ -59,7 +65,7 @@ SPORTS = [(re.compile(m, re.I), s) for m, s in [
     (r"rugby", "Rugby"),
     (r"box(ing|en|e)\b|boks|\bmma\b|\bufc\b|kickbox|wrestl|worstel|judo|karate|martial|\bglory\b", "Vechtsport"),
     (r"horse|equestr|paarden|jumping|ruitersport|hippi", "Paardensport"),
-    (r"athleti[ck]s|atletiek|marathon|running|\btrail\b|walking", "Atletiek"),
+    (r"athleti[ck]s|atletiek|marathon|running|trail run|golden trail|walking", "Atletiek"),
     (r"swim|zwem|water ?sport|sailing|zeil|surf|rowing|roeien|diving", "Watersport"),
     (r"baseball|\bmlb\b|honkbal", "Honkbal"),
     (r"cricket", "Cricket"),
@@ -109,7 +115,7 @@ def trouver_sport(*textes):
 
 # ---------------------------------------------------------------- Chaînes
 def groupe(nom):
-    if re.match(r"(Pickx|DAZN)", nom, re.I):
+    if re.match(r"(Pickx|DAZN|Proximus Showcase)", nom, re.I):
         return "pickx"      # le direct y est indiqué
     return "sport" if AUTRES_SPORT.search(nom) else "algemeen"
 
@@ -128,7 +134,7 @@ def lire_chaines():
             nom = propre(m["channelName"])
             numeros = [r["regionalChannelNumber"] for r in c.get("regions", [])
                        if r.get("regionId") == REGION and r.get("regionalChannelNumber")]
-            if m.get("isAdult") or RADIO.search(nom) or not numeros:
+            if m.get("isAdult") or RADIO.search(nom) or not numeros or min(numeros) >= 800:  # 800+ = radios
                 continue
             fiche = chaines.setdefault(m["channelId"], {
                 "n": re.sub(r"\s+[NF]$", "", nom),
@@ -142,7 +148,11 @@ def lire_chaines():
         numeros = f.pop("numeros")
         hauts = [n for n in numeros if n >= 100]
         f["nr"] = min(hauts) if f["g"] != "algemeen" and hauts else min(numeros)
-    return chaines
+    # La même chaîne existe parfois en plusieurs exemplaires : on n'en montre qu'un.
+    uniques = {}
+    for canal, f in sorted(chaines.items(), key=lambda c: (c[1]["g"] == "pickx" and c[1]["nr"] < 100, c[1]["nr"])):
+        uniques.setdefault((f["n"], f["l"]), canal)
+    return {canal: chaines[canal] for canal in uniques.values()}
 
 
 # ------------------------------------------------------------------ Guide
@@ -173,11 +183,16 @@ def garder(m, chaine):
         return None         # rediffusion ou magazine
     titre = re.sub(r"^(LIVE|EN DIRECT|DIRECT)\s*:\s*", "", brut, flags=re.I)
     mots = (m.get("extendedMetadata") or {}).get("keywords", "")
-    if re.search(r"magazine|documentary|\btalk|news", genres, re.I) and not direct:
-        sport = "Magazines"
-    else:
-        sport = trouver_sport(titre, genres, mots) or "Andere sport"
     detail = propre(m.get("episodeTitle")) or propre(m.get("longDescription"))
+    detail = re.sub(r"^(LIVE|EN DIRECT|DIRECT)\s*:\s*", "", detail, flags=re.I)
+    if FITNESS.search(titre):
+        return None
+    if not direct and (re.search(r"magazine|documentary|\btalk|news", genres, re.I) or RESUMES.search(titre + " " + detail)):
+        sport = MAGAZINES
+    elif trouver_sport(titre) == "Veldrijden":
+        sport = "Veldrijden"    # Proximus le range parfois dans « Cycling »
+    else:
+        sport = trouver_sport(genres, titre, mots, detail) or "Andere sport"
     if len(detail) > 110:
         detail = detail[:107].rsplit(" ", 1)[0] + "…"
     if detail.strip(".").lower() in ("", titre.lower(), "sports"):
@@ -204,9 +219,17 @@ def regrouper(lignes):
                 break
         else:
             resultat.append(x)
+    # Émission découpée en morceaux qui se suivent sur la même chaîne = une seule ligne.
+    suite = []
     for y in resultat:
         y["z"].sort(key=lambda z: z["nr"])
-    return resultat
+        x = next((x for x in suite[-60:] if x["e"] == y["s"] and x["t"] == y["t"] and x["z"] == y["z"]
+                  and x["sport"] == y["sport"] and not y["live"]), None)
+        if x:
+            x["e"], x["f"] = y["e"], y["f"]
+        else:
+            suite.append(y)
+    return suite
 
 
 def lire_guide(aujourdhui):
@@ -328,21 +351,25 @@ def ancien_programme():
 
 
 def construire(sources, maintenant, ancien):
-    brut, etat, erreurs = {}, {}, []
-    vide = {"items": [], "chaines": [], "jusqu_au": (maintenant.date() - timedelta(days=1)).isoformat()}
+    lu, etat, erreurs = {}, {}, []
     for nom, fonction in sources.items():
         try:
-            brut[nom] = fonction(maintenant.date())
+            lu[nom] = fonction(maintenant.date())
             etat[nom] = {"ok": True, "lu_le": maintenant.isoformat(timespec="minutes")}
         except Exception as e:  # une source en panne ne doit pas vider la page
             erreurs.append(f"{nom} : {e}")
-            brut[nom] = ancien.get("brut", {}).get(nom) or vide
             etat[nom] = {"ok": False, "lu_le": ancien.get("sources", {}).get(nom, {}).get("lu_le")}
-    aujourdhui = maintenant.date().isoformat()
-    debut = int(maintenant.timestamp() * 1000)
-    items = [x for x in brut["guide"]["items"] if x["e"] > debut]
-    items += [x for x in completer(brut["calendrier"], brut["guide"]) if x["d"] >= aujourdhui]
-    return {"sources": etat, "jusqu_au": brut["guide"]["jusqu_au"], "items": items, "brut": brut}, erreurs
+    anciens = ancien.get("items", [])
+    guide = lu.get("guide") or {
+        "items": [x for x in anciens if x["h"]], "chaines": ancien.get("chaines", []),
+        "jusqu_au": ancien.get("jusqu_au") or (maintenant.date() - timedelta(days=1)).isoformat()}
+    if "calendrier" in lu:
+        plus_tard = completer(lu["calendrier"], guide)
+    else:
+        plus_tard = [x for x in anciens if not x["h"] and x["d"] > guide["jusqu_au"]]
+    aujourdhui, debut = maintenant.date().isoformat(), int(maintenant.timestamp() * 1000)
+    items = [x for x in guide["items"] if x["e"] > debut] + [x for x in plus_tard if x["d"] >= aujourdhui]
+    return {"sources": etat, "jusqu_au": guide["jusqu_au"], "chaines": guide["chaines"], "items": items}, erreurs
 
 
 def ecrire(programme):
