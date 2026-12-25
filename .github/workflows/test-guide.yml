@@ -1,0 +1,167 @@
+name: Test guide Proximus
+ 
+on:
+  workflow_dispatch:      # bouton "Run workflow"
+  push:
+    branches: [main]
+ 
+permissions:
+  contents: write         # pour enregistrer resultat.txt dans le dépôt
+ 
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+ 
+      - name: Installer le navigateur
+        run: |
+          pip install --quiet playwright
+          playwright install --with-deps chromium
+ 
+      - name: Lire le guide TV
+        run: |
+          cat > /tmp/test_guide.py <<'PYTHON'
+          import json, os, re, traceback, urllib.request
+          from collections import Counter
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright
+ 
+          GUIDE = os.environ.get("GUIDE", "https://tv.pickx.be/nl/televisie/tv-gids")
+          CHAINES = ["VRT 1", "VTM 2", "Eurosport 1 N", "Pickx+ Sports 1 N", "DAZN Pro League 1 N"]
+          sortie, reponses = [], []
+ 
+          def ecrire(*mots):
+              ligne = " ".join(str(m) for m in mots)
+              print(ligne)
+              sortie.append(ligne)
+ 
+          def masquer(texte):
+              # Le dépôt est public : aucune valeur ressemblant à un jeton n'est écrite.
+              texte = re.sub(r"eyJ[\w.\-]{20,}", "***", texte)
+              return re.sub(r'(?i)((?:token|key|secret|auth|session)[\w-]*"?\s*[=:]\s*"?)[^"&\s,}]+', r"\1***", texte)
+ 
+          def programmes(objet):
+              """Trouve tous les programmes, quelle que soit la forme des données."""
+              if isinstance(objet, dict):
+                  if any("start" in c.lower() for c in objet) and any("end" in c.lower() or "stop" in c.lower() for c in objet):
+                      yield objet
+                  for v in objet.values():
+                      yield from programmes(v)
+              elif isinstance(objet, list):
+                  for v in objet:
+                      yield from programmes(v)
+ 
+          def noter(reponse):
+              try:
+                  if reponse.request.resource_type not in ("xhr", "fetch"):
+                      return
+                  texte = reponse.text()
+                  donnees = json.loads(texte)
+              except Exception:
+                  return
+              r = reponse.request
+              reponses.append({"url": reponse.url, "code": reponse.status, "methode": r.method, "envoi": r.post_data or "",
+                               "entetes": sorted(r.headers), "taille": len(texte), "programmes": list(programmes(donnees)), "donnees": donnees})
+ 
+          def dans_le_navigateur():
+              with sync_playwright() as p:
+                  page = p.chromium.launch().new_page(locale="nl-BE", timezone_id="Europe/Brussels",
+                                                      viewport={"width": 1400, "height": 1000})
+                  page.on("response", noter)
+                  r = page.goto(GUIDE, timeout=60000)
+                  ecrire("Page du guide : code", r.status, "| adresse finale", page.url)
+                  page.wait_for_timeout(12000)
+                  ecrire("Titre :", page.title())
+                  champ = page.get_by_placeholder("Zoeken").or_(page.get_by_role("textbox")).first
+                  for nom in CHAINES:
+                      try:
+                          champ.fill(nom, timeout=8000)
+                          page.keyboard.press("Enter")
+                          page.wait_for_timeout(4000)
+                          ecrire("Chaîne cherchée :", nom, "| réponses reçues :", len(reponses))
+                      except Exception as e:
+                          ecrire("Chaîne", nom, ": échec", str(e).splitlines()[0])
+ 
+          def sans_navigateur(r):
+              corps = r["envoi"].encode() if r["methode"] == "POST" else None
+              h = {"User-Agent": "Mozilla/5.0", "Origin": "https://tv.pickx.be", "Referer": "https://tv.pickx.be/"}
+              if corps:
+                  h["Content-Type"] = "application/json"
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(r["url"], corps, h), timeout=30) as f:
+                      n = len(list(programmes(json.load(f))))
+                      ecrire("  Relecture sans navigateur : code", f.status, "|", n, "programmes")
+              except Exception as e:
+                  ecrire("  Relecture sans navigateur : échec,", e)
+ 
+          try:
+              dans_le_navigateur()
+          except Exception:
+              ecrire("ERREUR\n" + traceback.format_exc()[-1500:])
+ 
+          ecrire("\n=== Adresses de données ===")
+          vues = Counter()
+          for r in reponses:
+              u = urlsplit(r["url"])
+              cle = (r["methode"], u.netloc, re.sub(r"\d{3,}", "N", u.path))
+              vues[cle] += 1
+              if vues[cle] == 1:
+                  ecrire(r["code"], r["methode"], masquer(r["url"])[:300], "|", r["taille"], "octets |", len(r["programmes"]), "programmes")
+ 
+          utiles = [r for r in reponses if r["programmes"]]
+          ecrire("\n=== Guide TV :", len(utiles), "réponses avec des programmes ===")
+          faites = set()
+          for r in utiles:
+              cle = (urlsplit(r["url"]).netloc, r["methode"])
+              if cle in faites:
+                  continue
+              faites.add(cle)
+              ecrire("-", r["methode"], masquer(r["url"])[:400])
+              ecrire("  En-têtes utilisés (noms seulement) :", ", ".join(r["entetes"]))
+              if r["envoi"]:
+                  ecrire("  Envoi :", masquer(r["envoi"])[:1500])
+              ecrire("  Exemple :", masquer(json.dumps(r["programmes"][0], ensure_ascii=False))[:2500])
+              sans_navigateur(r)
+ 
+          tous = {json.dumps(p, sort_keys=True, ensure_ascii=False) for r in utiles for p in r["programmes"]}
+          textes = Counter()
+          def champs(o, chemin=""):
+              if isinstance(o, dict):
+                  for c, v in o.items():
+                      champs(v, chemin + "." + c)
+              elif isinstance(o, str) and re.search("categor|genre", chemin, re.I):
+                  textes[chemin + " = " + o] += 1
+          for t in tous:
+              champs(json.loads(t))
+          ecrire("\n=== Catégories trouvées sur", len(tous), "programmes ===")
+          for c, n in textes.most_common(150):
+              ecrire(n, "x", c)
+ 
+          ecrire("\n=== Sport et direct ===")
+          sport = [t for t in sorted(tous) if re.search(r"LIVE:|C\.Sport|Veldrijden|Voetbal|Eurosport", t)]
+          for t in sport[:40]:
+              ecrire(masquer(t)[:700])
+ 
+          ecrire("\n=== Liste des chaînes ===")
+          for r in reponses:
+              t = json.dumps(r["donnees"], ensure_ascii=False)
+              if "Eurosport 1" in t and "VTM" in t:
+                  ecrire(r["methode"], masquer(r["url"])[:400])
+                  i = t.index("Eurosport 1")
+                  ecrire("  Extrait :", masquer(t[max(0, i - 700):i + 700]))
+                  break
+ 
+          with open("resultat.txt", "w", encoding="utf-8") as f:
+              f.write("\n".join(sortie) + "\n")
+          PYTHON
+          python3 /tmp/test_guide.py
+ 
+      - name: Enregistrer le résultat
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resultat.txt
+          git diff --cached --quiet || (git commit -m "Résultat du test" && git push)
+ 
