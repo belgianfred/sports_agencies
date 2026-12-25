@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SPORT TV AGENCIES</title>
+<style>
+  /* Écrit pour les navigateurs de TV, souvent anciens : pas de gap en flex, pas de clamp(). */
+  :root { --fond:#0f161d; --carte:#1b252e; --carte2:#24323e; --texte:#f2f5f7; --doux:#b3c0ca; --trait:#33414d;
+          --entete:#070c11; --violet:#7a45b5; --focus:#ffc421; --live:#d62839; color-scheme:dark; }
+  :root[data-theme=licht] { --fond:#eef1f4; --carte:#fff; --carte2:#dfe6ec; --texte:#14202b; --doux:#4d5c69; --trait:#d3dbe2;
+          --focus:#d98a00; color-scheme:light; }
+  * { box-sizing:border-box; }
+  html { font-size:16px; height:100%; }
+  body { margin:0; height:100%; background:var(--fond); color:var(--texte); overflow:hidden;
+         font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; line-height:1.3; }
+  button { font:inherit; color:inherit; cursor:pointer; border:0; }
+  :focus { outline:none; }
+  #page { height:100%; display:flex; flex-direction:column; }
+  header { flex:none; background:var(--entete); color:#fff; padding:.6rem 1rem 0; }
+  .barre { display:flex; align-items:center; }
+  h1 { font-size:1.15rem; margin:0; flex:1; letter-spacing:.02em; }
+  .barre img { height:1.3rem; margin-right:1rem; }
+  #klok { font-weight:700; font-size:1.15rem; margin-right:1rem; font-variant-numeric:tabular-nums; }
+  #open { background:#24323e; border-radius:.5rem; padding:.55rem .9rem; font-weight:700; border:.2rem solid transparent; }
+  #dagen { display:flex; overflow-x:auto; padding:.6rem 0; scrollbar-width:none; }
+  #dagen::-webkit-scrollbar { display:none; }
+  #dagen button { flex:none; min-width:5.2rem; margin-right:.45rem; padding:.35rem .5rem; border-radius:.5rem;
+                  background:#24323e; line-height:1.15; border:.2rem solid transparent; }
+  #dagen small { display:block; font-size:.75rem; }
+  #dagen b { font-size:1.05rem; }
+  #dagen button[aria-pressed=true] { background:var(--violet); }
+  #open:focus, #dagen button:focus { border-color:#ffc421; }
+  #lijst { flex:1; overflow-y:auto; padding:.6rem 1rem 1rem; }
+  .rij { display:flex; align-items:center; background:var(--carte); border:.2rem solid transparent; border-radius:.6rem;
+         padding:.5rem .8rem; margin-bottom:.45rem; flex-wrap:wrap; }
+  .rij:focus { border-color:var(--focus); background:var(--carte2); }
+  .uur { flex:none; width:4.4rem; font-weight:700; font-size:1.25rem; font-variant-numeric:tabular-nums; }
+  .uur small { display:block; font-size:.75rem; font-weight:400; color:var(--doux); }
+  .wat { flex:1 1 10rem; min-width:0; padding-right:.8rem; }
+  .sport { font-size:.8rem; color:var(--doux); font-weight:600; }
+  .titel { font-weight:700; font-size:1.05rem; overflow-wrap:break-word; }
+  .sub { font-size:.82rem; color:var(--doux); }
+  .live, .nu, .onzeker { display:inline-block; margin-left:.45rem; padding:0 .4rem; border-radius:.3rem; font-size:.72rem; font-weight:700; }
+  .live { background:var(--live); color:#fff; }
+  .nu { background:#1f8a4c; color:#fff; }
+  .onzeker { border:1px solid var(--doux); font-weight:600; }
+  .zenders { flex:0 1 auto; display:flex; flex-wrap:wrap; }
+  .zender { display:flex; align-items:center; background:var(--violet); color:#fff; border-radius:.5rem;
+            padding:.25rem .6rem; margin:.15rem 0 .15rem .35rem; }
+  .zender b { font-size:1.45rem; margin-right:.5rem; font-variant-numeric:tabular-nums; }
+  .zender span { font-size:.8rem; line-height:1.15; max-width:8.5rem; }
+  .zender i { font-style:normal; font-size:.68rem; font-weight:700; border:1px solid #fff; border-radius:.25rem; padding:0 .25rem; margin-left:.45rem; }
+  .melding { background:var(--carte); border-radius:.6rem; padding:1rem; font-weight:700; margin-bottom:.45rem; }
+  footer { flex:none; background:var(--entete); color:#b3c0ca; font-size:.75rem; padding:.4rem 1rem; display:flex; flex-wrap:wrap; justify-content:space-between; }
+  #paneel { position:fixed; top:0; left:0; right:0; bottom:0; z-index:5; background:var(--fond); overflow-y:auto; padding:1rem; }
+  #paneel[hidden] { display:none; }
+  #paneel h2 { font-size:1.05rem; margin:1.1rem 0 .4rem; }
+  #paneel p { margin:.1rem 0 .4rem; font-size:.82rem; color:var(--doux); }
+  .chips { display:flex; flex-wrap:wrap; }
+  .chips button { background:var(--carte); border:.2rem solid var(--trait); border-radius:.6rem; padding:.5rem .8rem;
+                  margin:0 .45rem .45rem 0; font-weight:600; color:var(--doux); }
+  .chips button[aria-pressed=true] { background:var(--violet); color:#fff; border-color:var(--violet); }
+  .chips button[aria-pressed=true]::before { content:"✓ "; }
+  .chips button.actie { color:var(--texte); background:var(--carte2); }
+  .chips button:focus { border-color:var(--focus); }
+  /* TV et PC : tout grandit avec la largeur de l'écran. */
+  @media (min-width:900px) {
+    html { font-size:1.45vw; }
+    header, footer { padding-left:2.2rem; padding-right:2.2rem; }
+    #lijst { padding:.6rem 2.2rem 1rem; }
+    #paneel { padding:1.2rem 2.2rem; }
+    .rij { flex-wrap:nowrap; }
+    .uur { width:5.2rem; }
+    .sport { display:inline; }
+    .zenders { flex:none; max-width:46%; justify-content:flex-end; }
+  }
+  @media (max-width:899px) { .barre img { display:none; } .zenders { width:100%; } .zender { margin-left:0; margin-right:.35rem; } .toetsen { display:none; } }
+</style>
+</head>
+<body>
+<div id="page">
+  <header>
+    <div class="barre">
+      <h1>SPORT TV AGENCIES</h1>
+      <img alt="Proximus" src="data:image/webp;base64,UklGRggbAABXRUJQVlA4WAoAAAAQAAAALQIAdwAAQUxQSEkRAAAB8IZtt7Kn2baNIG0SPOQMluDuXkGakITgUG9xaPG64FajXBQrhHqRkqQUhypOe+EuFdzdIkiQ5Bw/knPuY47jIBfnrRExAfRf7/PU6jtqZNfyAY4LKN9t5Oi+tfP6t+pfZsM9DzsocA8bXqrjt6qfyeDtIg4pepvBzBr+qXMseDPAAQE3WfCUH8rDws3UNWdZbwF/U3kWX6dsI4uX8C+FssVbqu6wxVB/Um62mqEok63m8SNl2uFMNZlsN9N/tIFt31WSwbY3+4uC2f5MFV+w/UA/0UUFnEdBACu86B/Kwxq9CrwaOI9f6AcVvMjaAla5yC+UCU2mfAcFOJelABY8kZfGQZl+IUbzUtZM7J6le1hmABFRboT9QXmQhyj7CxCXsVKB4QuU/UNIgB+oCLCDfB+BvFa80BXyvR3I5weKAGoYUAbCTSzEMppBhpWBon6gEOAbE4K8FrwQmU4ACj9ACa8T9Wy/4e/07tikmsdZ4XWjnu03bOzYsQNblbVTqHyjll1eG/lal5aNyxeykhvwGoUiHCIWymhxIy+Q21ENe4wZm/W1ZgVshUS/PTbrqAFPNb5/NXhqwOix2Q8b2Llto0KqwvvOPsDgpgntAp0Q3n/OITYfIvb48F/S2Dz152GPihHAT5vQPuSG2E3kAJk+wyD5bhiJVrTUYNjig2x86ucPo4UKdJi06iKb7/uyU34rRSNhO7Uj0WpCIZ3jt7Lgta2Jo56traHYWxtZ9taCJ5UVHPAH451lnvjsHMuemd5EBQeZEMJijJJpYRbbw+hUCwWfmXuVZX96GirU798svOqNYnLtGPZY+Y3RRJHnfmK7u6e1tlPrO7Z5dmgRPcUn32DJmgKBA/5km3t6ixxBOMBkPDJbaB7ymRGjJxwQOpltXhtuVOgztpk+vvB9ot9Z1rjxk+ZSIYlsO6WXlvdYmPAO59j2yRiBcIiDDAhhIUbJMIDhCHVBo2+x5YNRvvpcZcvJr98Pim1mtetkOl1khSsjNLQ8wcJ7obCFrHFOEYgwbmowHskrkg8Zb/Ao46TtqbOscGbhLJX+YIXHHtcRqioB6ZTMeudIFJjLOlOes1ZoFovPRZ68wjrPxUITMR7ii5B1IrsQ8v0u4+OUBX7FOs81IurBSseo8KhKBPqy5kECNY+z2m8tlfiH5QcD37DeqQgJ8KZaPi4AXhEGL/iotYkFSVfIDlb74lhWu6KIglBVCWa9WHUjrNY1VrzISqkjbLGV2TLWnIBECzB/UyybIIBzCeRBimZTfA5LNtNV/AC78jGPPY+qRKMa6aru5oXqXmPVSyyEHmKbJU0CV7Lu+QClSfDN9yOIiJDpArMBLxFR6Q9usuRVUhW8k116a6C1UFUJRvtZ9WZCK15m5XPF8u1km9fI9CfWngiQCDOv7hpE+4A7AveAzRTUdS0Lk66F7NrfWPOoSjTpzrqnIiVPsvopUvPY6jqTBaz/c6CIEPOtnwcDLMDgO7+ls3QeXT3ZxWNshalKMjmurDOykR34rExntvupwQh2Yh8z6iYlmBsKQiw+SqqKJ7vZqUBLHlWJBrGsvALwBjvxYlGJoqmWevuqy468UcaM3tIyDBqn5SnSNZtdfbSlUFUJBgnKUsm83C1HcJLEVLbc2NcBZ/DvAPVUcrNP+0jTDv1uK3mGdNVhd79ZzI5HVaJBmrKfgZ/Yoc2x0mw70MdwdmoPgOrrcGgFUrbY5fhdF6rHgluGto2MbPXcy2+NmTJz0eoDwCizOJbe9N4rL8a26/HmpyekdmPT5ZKPbFq/fts/lH34LakbSUP6PB39VJ8hc9OkLhQAyJPpUpklSFkxlk1e9clbPdq17P72tA03be1NGjXwuein+49ecERov51QVQm++mCpHQgu+XiPjxYcyi7O7G+Zv18pToYNJ6aJcA+kSLrM0QltgglMYtk5rcg09lsZHo8QDb3nQvcGk6idISJHniLjuG9tfBtGpsVf3y/BNa14VCX6+gSrQtLl+s87xVzEKJYlt7YiNP+rVyR2Im+y5Jk+hJdkyevvFyPUMzpVIiUIovKbXWdLRdK3QeJ9ghsdlTpcn+BxEm+7TxK0nKyGtCXjxRLLSLLaRQFuCGyQWFeABD+SuNqQJOteEuCXMaIXT7vK6W4kbSU/C0aTYNGzMquDSfBNgRVWwlQl+VoMTbMDFmfBeSRb6YzAl2bFWXABiV4WOFOVZCscF9gpQfR2imskv03yVloKvEuiTUQue0h0CZZmJVRVgq8l0GxFAwU2kHRNgStmLwrsDxSJY/xGVZIun4pxJREqOvK0K5weGULOeAP7m4TnS/Qm2QoYl7LhUZXoax50KpeeFdi1cDHqh/HjRlOx9Eok+rlAJ5JvKzBYhoja/Oi4pa3IrpXPsVel6gmkBArRPKyF63wL8YdqCjD+DFn8BRtntAn7mmQvYFPJ5kRskxhRybc2Oujfb5Yg21ZWYkWl6Dw2k6S7Yi+5zocY/xCupCN2imzGYLuMbmB1ZOozXspKcYxD5IioxKA1jljZN4wUWvkDOkbiC7EBYuWxIa7TWYB5XFEV47ExVugExMEGoQzvI9lXscVkdx7W1goRFerw6X5Veya1yU86rWyBlsmNwpqI0Q3oE9cpI8L83WMK/sAi7IzGmhs0wj4XSsJaWGqGfWgrq+czNRNCSK+VHdAcuZex6nJHoFmuQ/tkmPcMyG/rFrST7NbH3jWIxboJnYBSyPYVaI0GKq0mgtzpS7n2WBm5TdA89xksxZy+rGeIjbIMf2aJ0qGvbTwmE8TwT9aWQmdU5AO+jjRdDAS6VLxcFBYut9r9itwSy7q6u1wk1tPWZmilQRxWW6YaNtzaUMibR0MAMJNMfwYCXGqGXDQW4QphVlZA3xvQUCvMqdObCHXDqtqaCv1jEIOVk2mFNbfWDOIKGghYZbQBIJeKl4vCwl3BY+U3KNGENtlh5nPjS0iMxMj2IOimjVIy/bCS1sKwKH3bjf58gBCy1xYzz6yCjVPXBWIb4TJvYgWsEfa8vtNGpx8gUJH19phXtUMmQNestcWKaXsXI/tp0EB9F43OPUggmqaAeUNVs0nQaWtNsCq+YpUMhW4qOAGN1pdsdPW+MEMuGotwhTArK6DvEYo5roAzvilpMgX6x1p1rLGvGCXDofMKdkJT9Z0zOnNfiJeLwsJdwWPlNygRIhqjgPn68xYOWauGNfEVq2QwdEXBduhzfceMDt8XZshFYxGuEGZlBfS9AIXPUsA8Ve6itcewetpegTIVHIUm6dtptPXBA1Hd1Qr4B7FMa62xKtpegrigvWToA30/Gf34IIKoenyqNX5figNtvYiFa+uMlbYWwPBQDbmAb41mA3kfFBDl67/RFrfPZiJWzFY/LJ+vGCWtsDrWQrC+GgoD6z79KmHRr2t/XZTw1acrgaIuFS8XiYU7oS3msfIblCBHRKWH7LFzvViWSVgLW9OhS6StKtbV2hNYjIZmgM2o+02UK8RiFaxshmZZIaKq489a4PgsU7BhtjZD2wxilQRh060NxSpaK/xU/Hk1F6Z1KuxGM+SisQgnNMcaWTkCfWGLiNoskksvTESTscW20qF5BjFK6By01dpijOw2/9du1r7zX01cJ16uBRbuhMZYnJVkaLICIs/gI0L8ChFNws5Zqs3wSH2rILZ2HvrTRsvPL7EzL8xocZ+IcoWaWHcbwQy/r4KIms1NF/lZhpvZGY3F6fsIe9pSU4a/ESsfn8pOvjY1PKcUgn1hIxYboIUodNodgVu5iKYIzLaS5wJW0CBWy5PYFkvLsb5Cjy/KZKff+76ea8yQi8YinED3oH9sfIy11UNU8yDGVYkmCXBBG88zfJgMY7SUwPgxK5UYrynSYQe74/qWLhEvF4WFO+IgxGEWtmE1NVGB/ViM0Agbe7FPHUC7sLVWlmHHSLDjLnbPTa1yQEuwcXJNGSfdzbCuQlxT7n3GmzlhGMbvWHiZ8Y+xuF3srpua5njGYDc9Yhuw3croIvSW1G6xhoyfJydUEOB6YlVuCdSBprH7fpTT6YjxPKmXGJ+pbQP0IdEUEf4tWKbBZYGJRrFqaKPAxUZCdc4x/jeBNTPYjTOqOm2GXDQW4QiPAI+QaX5XoLdRvj19A60dg0YSTZLhXcUlOt5iwYpGMXpeFGDuIdKZJXsB+9it9zgsXi4KC3cEbRfgoRLt0liwhFFb5qtfRAZaqcvwa3J89XWo7A8suZKcQZck+JfaUK1fWDI50Oweq00+c2DHHzsOnElWw/dyNB9I8JqySOHPWXIXGU/hrNcT2j0k9vA2rCPRRCnmY282MCgQ9xnLxjlluAhz0lMeg+JP/8CyY8jYyzqPVC5ApgUrH9fBXneKdIkaIsxL2xTxFRw5i2UHm/2VDTOnLuhfTaTI74xXI5okx8zX1y748qNJs5fvYuk/yClB52WY+cCvidPfn57423GWvpjfKIOVNiE0VglnulKUS9AWGWY+tSJh8rjZvx5hcY9RSTa/uODtthXMWs+9wfh1Ippoxf5jjqE+Yvb7k+kN1kq4Fk5zo0i36C1mPZGMewDZ7/1t/tcTx44dO23xKRZdQUSTnDSXnENbHLKLTNez9KqebZW17LNBipe4UJRb0EmHVDNLErE+iIimOOh4ASRWValkRySXMnmEZQ8MK050CzgjcAW4TlRmzDEZru6YGXLRWIRTujtjJpknO6E4EU1yUENCY1RRe0e0I8MAFv21KWVl8HGBVgBT1ti1IuyYeLkoLNwptNkJycXN6rADZxERTXFOV4JjddEoBwwj0xMSy2pRtq8hJIl0yUL06GqJA06ZIReNRTimQroDniXzwU4on2WyY6YQHqOMktTNJdMgxjPakM9M4K7IXSAzO6LnMzF+yCHxci2wcMdQL31fE7jKAR9R1olOmUPOo2XK5pHxdcwbQT4LMthfZAjAQT6onBe75jaRLkJjtf1EYCDr3/5wNpMc8gG5AU1W9QEZ52I4jQxvICSLpPgiugGx20S5CU3X9Xsw0lLfoVByUndyB+qrqDOZj4PWk2FeBu8JZQCc14C2QO/kYOgdTXMInqDucHFy0PmG5Bb02Hklp2oTmIGsJ9PbSCehZ5GbJrQGuZOToVYXtaQPIrzNFmU7QknspoLEMHIPCpujYkZhQhnMINNSjJI0wgVM6C7AORoqPFfH2nIk2mCuprmBJLe3wmJL6+qSuDOIav9ibWFFggOQACNG14ltRbxGuXJSRE3/snf2BRL3vLlVyYEYMhUgenSthe/qkEWnEFX/2kba9LIkWBC4QKZ/QSQegPBOE0oBCuRwiLqutbN1QDBZLT/yp3RrK9qRuQhR8UGrRX7tWYisOocof5cl6SJpszuSbCmghUl7RlPl6CbCLU3aAyVyPEThA3+4JJO87PVKpLH9xBWnxS7MfKEgoUJElD9u/L9Nzq56LyaY3L35iJ9OGh1e9FZjEg8BBhjkZjiPhWCIAwz6A6G+crg1+ny37WiKr5Rj25MG1iHN+R/tMW7RbrN/lo7rVoMk5bItXLpWk8jIyEZBdL+sF5l9VbIbDHh9PcTwVbJ5HeIAX14gOIfkM7RS48eqeMi5wWHlaz0WGRn5RAWSnwLtN8uxAvxtduUYD7CSC+NC2U1nMCBndT/8T4C/zLKc8V/J7laM52eZzij5g5IR9l6+zZJkW4D5zqVMRm/4hWIg4XLW6klIPu0XIhUXyf4VFeQf+lgDadQw3k9ECvKpyK+A/EX1rD1HOp+3VsVvREmWXiOtAyzFk/+IjlvpQ3r7WfmH/EmUZiGGNMdZuEr+JbogVph0e8SOkb+JZsqcIf3nZT4h/xOVzMS84eTEcl4sI4T8UUQveM0yO5FTu3jNvK3pwWVOj6js2rvZpX+bm5z8cEJ6dndXR9CDzJzfg/b/998D+Lix6ID/4vBfLAEAVlA4IJgJAABQPACdASouAngAPikUiEMhoSER6LxsGAKEs7d+NimCFhF1aGB/A2ewqux4fzcqr/XvxT/VOZsMH12ftf7l+O3wR9YHmB/q105vNR5sH9m/s38r91v66f6X+jf0D5AP1k6xT0Bf4d/SfTG/bb4JP2x/af2gf+5rD/WDrBcMdWWdNMWL5DH929FfNt+df7n2CP5V/aet96Hn7YiuCdx1pTbeYB6X+OpWXvMPgb++2zOfeeOKfxUYXxB4pdCJSy0wJsnZfLSqM21FKozaN2YwayhemP2avGVUqx9nkAR6t2eCZTIySJFNSL0n1tM/ESvRCh/3VS9/sBNrpbqtKoHljaN2ZIJ2KjlyTxE7Naz8OQOWQ+OFUxZRpALYj8oI9rAzO8pVpN9SqM20/Ksu9ImIlz0Ow3/63LOvOu11w3SQasbTgTd/0FRm2opVGbailUZtm/gh1stb9Wr5I6YVpUnKPaMsCGa3Ce79VydNtcSTJATETFUZlv0Ztp5nkrG6gxG2kydOxaPwcyTfRcp0QnLCWo+mveXIaf3bogprRTYhZgTFNYT/QVGZheRswCSZIKf+tEVpa/Yr973TV/kx3CSJ7xUMYh4Xn2gtnHqjBkIFbv8CfoKjNtRSqM21FKozaGm0hiXzaIAzi3+gqM2zIAD+/5VQVriuht4Xr8vZVtx49zVgXn9yqXRkhL6ZJ6sY7Zzo4gZigTs5ETUJAG8Kcr+EI7Q1fqrJQZgEEfTgnr2q2MWRMkDC1/NzvqTi+Pn/JqS14bVdASzmPqOiRXI3VaofTrB8FktrFy51FJZd/HGHbj+AIIp+Jt9DtRAOVndi777pfLcjLowc1i4DsCFp+fz64zdf16PML/W/XprH/Uj3pOq/0KBLyLidHTik1Df/4LYtSFDnVAS7/+Lmvpv7+kk8BfzLk8xqKUsV3RUORaeGurTQtaVJObGTUdMhbDDH6mJ+Is9W12m2vhl6vPiM9OmzzzXcS3cD9QQw33NqN7XBgh70ykA0AN4YLTLWjgom8Vsu4pKdeW4wSvK4MEFldiHvUZfd3MHtbbrIv/krnFXHwNv/daP1eIhqgCMZxvmmQ3JVuS5YAHnp6pYbODPWMVTmmQFlWmc3+UtnFVL+Yx8LP9uiWOr32ckYnrBMMzBNPTIQ0W4V/n1G2gvO+re8+HF7478+XEJE+w4HE4hrdYR1qteS/++DDnoHuPUuTaWSy/vShwy3ZQFlbmzVPSExSePsyAFNB7bG9d27f8e40+hVxNpca2+/TN4y4aLehkkXHQf2u7NeBzLZvxCZ4q3vdaSrRtBIB/8OLbV9Hp5NxvSxENQ3L/UkY85+Wzmklu6YrskQ2dskVjS7qWM/z/ZV3MLhbFGu5o7M4OOq644GYHORCeBBf5MXoINwST+GXRI/uEDfyPdclVxGGSQMvqkScY58Ubk5Mx8fboKC+fYfeIzelMUbqQM2oWd3l9V807ySr5WHESgDjpT+h0SRjheBbpBXZ/kQ7BreF0Df70m1o9tCyCxTrh2fZD6PvoeNTM0Qi2gwvqp5u9R/AZbqZ5k5yZ1LBdn65ewrub5jXzQ3iLD6Npe73NGm9TJktNL1ClxOMYBVhYzy47g4EizKfSZMlv+VrVLstezsdUY/D/U//LR/f9iCZI1P9YlJs3JoyQacxcoD/8ddIuXqMcs4XsJJDLqNHebSHGQP4ep+2N9dAFsVbPAanpBBztVnye3KF/IwPg2zEyM2wUhAls5K2XkraivlhgnVu3TjJ8m5hzYTZWe9+uLGQW9MBXKvtfnU9T+zxPuop/Mrn4rtcSfur2sX0G6eA59xhXnxjcagVP0inCnW2z0hmZ99jqnwPzZ+TRgj89aQWhD/a0R4w6YRSFAioQk+YArLLMBXtOlAYdVB9YML5yLhe9bYAIVASPkMZMDxGpGQMy7U0wA47QH+fceUe1mWe2+iRg7Dhs31fKuwUZAcqmpBdrTHC7jgXTeni594B2t0wAE+XE/3Qld6Mx4B78dRsuglU7nczPqPoO+6+cgg1y5UqNBB6Pj9W9kNHiW1D8b9D/cJabUd7x3Am9TWKKbYVDCKe2hjeqEHZZJ6rsbL0q1sQqvA8QTci+L5jDFi3Jo3k+CdzOyDsgEOX3mugzVEv6nBXxtoTsU9aghN+I76jghlimazt/jwT4GEfUo2NoYe9gADCqPmSG/kZtgyHWHBufqro41lZz27kPN0AAH5nUOf2EkgSOwvixBLs+js8Lx1Cl5jKiDd2d42pSAHYwcgvSvCT6NCPykrXs1dOW8FZaBHx20c/DrrO1YVIE0YwKgtPLkrP99NMWsgw+vfyXK27mk0Rf+x1PGAVXaPidyGkMA87TaRTCC5PcsaR70aPgA5oQy2oODAEJTWtYSROdtiN2bMdPhf0VB3i/sN6Wzz+qAasq5LXN+aO/mbrNvqg6+mB0uUmAiRWZvvPM/t7N9XM2IORdrIQW97nQCjJfpzzNWfT1/vlPki5Ve3g3OzsUvtS00+2BMufAysCwhJnWNUWap6YYLzcMDUMGuvSaX9Ho/5dBOllVBOS4sfbSY8UtduyExuGDp520gM1Kr8BysWYE46slWnUfaH6bo0ukEoBV6J7IQekFzFy/Q47NqtoyeQXTeT1Qgqzg1CFdY3q3GKQubIuBUhM/XIjohFMzfn/PQ6x0dTYQh/3gxfZc5VYUKho3EfjSXf5qwke96iLbk1/pzmBVyKwIwipObQoBwHE0Vonoa0onflig5nVEWJB1wMgEN5e/4r1S8NYeq3aZmuLMip4dk6B/nKmX4e9QRmSrSjBmfro3X76y+8uDmGKMJmzAlKvd9gHUmVNnL4j/7a/vWdMd+zv7PgId9KE4mCseY7k7ZTx4xg0JIySGq3RptuiOdnDGDx/crWOKp5cQLz5beoHyeEeNoafJNuVac8/eY4woRVTXo6H6rnUPMLimwOMuLuCr1VP9eiA5i/P1SC6JM+uyLBNrWkcOZTV3SCouR1+a3351jm16+EUELBjN53RAQCOQFRlF2DO/hAOUz+lvNTNMs4q7cqEuC+kZHqRk4/pncWt2BrOQmpZC04uNxwbheUtHhz3Mh4En81lwerJ5Esy612ChD65CoBpbkmq8bzDvKgAtq7akNMd0pS6gp6/xI5DF5NvC0Xq52cq1rUcrQ12e/FHcew0qR14Z53pUE6/E3xVDSe5zwRsnbxsd63kM7rvnNslkKu4LvJzx7c7b6GRyEWihadZWp5HfspMqxpOMZyd6Mwr5maXC6yf9u5AE8KQAAAAAAAAA==">
+      <span id="klok"></span>
+      <button id="open" type="button">⚙ Instellingen</button>
+    </div>
+    <div id="dagen"></div>
+  </header>
+  <div id="lijst"></div>
+  <footer><span id="pied"></span><span class="toetsen">◀ ▶ dag &nbsp;·&nbsp; ▲ ▼ lijst &nbsp;·&nbsp; OK kiezen</span></footer>
+</div>
+<div id="paneel" hidden></div>
+
+<script src="programme.js"></script>
+<script>
+(function () {
+  "use strict";
+  var CLE = "sport-tv-agencies";
+  var DAGEN = ["zo", "ma", "di", "wo", "do", "vr", "za"];
+  var MAANDEN = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
+  var GROEPEN = [["pickx", "Pickx Sports en DAZN (live)"], ["algemeen", "Algemene zenders"], ["sport", "Andere sportzenders (met herhalingen)"]];
+  var TALEN = [["NL", "Nederlands"], ["FR", "Frans"], ["XX", "Andere talen"]];
+  var STANDAARD = { groepen: { pickx: 1, algemeen: 1, sport: 0 }, talen: { NL: 1, FR: 0, XX: 0 }, sporten: { Magazines: 0 }, zenders: {}, licht: 0 };
+
+  function $(id) { return document.getElementById(id); }
+  function kopie(o) { return JSON.parse(JSON.stringify(o)); }
+  function lees() {
+    var k = kopie(STANDAARD);
+    try {
+      var o = JSON.parse(localStorage.getItem(CLE)) || {};
+      Object.keys(k).forEach(function (c) {
+        if (o[c] === undefined) return;
+        if (typeof k[c] === "object") Object.keys(o[c]).forEach(function (x) { k[c][x] = o[c][x]; });
+        else k[c] = o[c];
+      });
+    } catch (e) {}
+    return k;
+  }
+  function bewaar() { try { localStorage.setItem(CLE, JSON.stringify(keuze)); } catch (e) {} }
+  var keuze = lees(), dag = null, dagen = [];
+
+  function el(tag, klasse, tekst) {
+    var e = document.createElement(tag);
+    if (klasse) e.className = klasse;
+    if (tekst !== undefined) e.textContent = tekst;
+    return e;
+  }
+  function twee(n) { return (n < 10 ? "0" : "") + n; }
+  // Heure belge, même si l'horloge de la TV est réglée sur un autre fuseau.
+  function nu() {
+    var d = new Date(), o = {};
+    try {
+      new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Brussels", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })
+        .formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
+      return { dag: o.year + "-" + o.month + "-" + o.day, uur: twee(+o.hour % 24) + ":" + o.minute, ms: d.getTime() };
+    } catch (e) {
+      return { dag: d.getFullYear() + "-" + twee(d.getMonth() + 1) + "-" + twee(d.getDate()), uur: twee(d.getHours()) + ":" + twee(d.getMinutes()), ms: d.getTime() };
+    }
+  }
+  function plus(iso, n) { var d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function P() { return window.PROGRAMME || { items: [], sources: {} }; }
+  function taal(z) { return z.l === "NL" || z.l === "FR" ? z.l : "XX"; }
+  function zid(z) { return z.n + "|" + z.l; }
+  function sportAan(s) { return keuze.sporten[s] !== 0; }
+  function zenderBasis(z) { return keuze.groepen[z.g] && keuze.talen[taal(z)]; }
+  function zenderAan(z) { return zenderBasis(z) && keuze.zenders[zid(z)] !== 0; }
+
+  function zichtbaar() {
+    var t = nu();
+    return P().items.filter(function (x) {
+      return x.d >= plus(t.dag, -1) && (x.e === null ? x.d >= t.dag : x.e > t.ms) && sportAan(x.sport) && x.z.some(zenderAan);
+    }).map(function (x) {
+      // Une émission commencée hier soir et encore en cours est montrée aujourd'hui.
+      return { x: x, dag: x.d < t.dag ? t.dag : x.d };
+    });
+  }
+
+  function teken(focusLijst) {
+    var t = nu(), items = zichtbaar(), actief = document.activeElement, sleutel = actief && actief.getAttribute("data-k");
+    $("klok").textContent = t.uur;
+    dagen = [];
+    var tot = P().jusqu_au || t.dag, i;
+    for (i = 0; i < 8; i++) if (i === 0 || plus(t.dag, i) <= tot) dagen.push(plus(t.dag, i));
+    items.forEach(function (o) { if (dagen.indexOf(o.dag) < 0) dagen.push(o.dag); });
+    dagen.sort();
+    if (!dag || dagen.indexOf(dag) < 0) dag = dagen[0];
+
+    var strip = $("dagen"); strip.innerHTML = "";
+    dagen.forEach(function (d) {
+      var o = new Date(d + "T12:00:00Z"), b = el("button");
+      b.type = "button"; b.setAttribute("data-k", "d" + d); b.setAttribute("aria-pressed", d === dag);
+      b.appendChild(el("small", "", d === t.dag ? "Vandaag" : d === plus(t.dag, 1) ? "Morgen" : DAGEN[o.getUTCDay()]));
+      b.appendChild(el("b", "", o.getUTCDate() + " " + MAANDEN[o.getUTCMonth()]));
+      b.onclick = function () { kies(d); };
+      strip.appendChild(b);
+    });
+
+    var lijst = $("lijst"), boven = lijst.scrollTop; lijst.innerHTML = "";
+    if (!window.PROGRAMME) lijst.appendChild(el("div", "melding", "Het programma kan niet worden geladen."));
+    else if (P().sources.guide && !P().sources.guide.ok) lijst.appendChild(el("div", "melding", "De tv-gids kon niet worden bijgewerkt. De gegevens kunnen verouderd zijn."));
+    var n = 0;
+    items.forEach(function (o) {
+      if (o.dag !== dag) return;
+      n++;
+      var x = o.x, r = el("div", "rij"), u = el("div", "uur", x.h || "–"), w = el("div", "wat"), k = el("div", ""), zs = el("div", "zenders");
+      r.tabIndex = 0; r.setAttribute("data-k", "r" + x.d + x.h + x.t);
+      u.appendChild(el("small", "", x.h ? "tot " + x.f : "uur volgt"));
+      k.appendChild(el("span", "sport", x.sport));
+      if (x.live) k.appendChild(el("span", "live", "LIVE"));
+      else if (x.h) k.appendChild(el("span", "onzeker", "live niet bevestigd"));
+      if (x.s && x.s <= t.ms) k.appendChild(el("span", "nu", "NU BEZIG"));
+      w.appendChild(k); w.appendChild(el("div", "titel", x.t));
+      if (x.st) w.appendChild(el("div", "sub", x.st));
+      x.z.filter(zenderAan).forEach(function (z) {
+        var c = el("div", "zender");
+        if (z.nr) c.appendChild(el("b", "", z.nr));
+        c.appendChild(el("span", "", z.n));
+        if (z.l !== "--") c.appendChild(el("i", "", z.l));
+        zs.appendChild(c);
+      });
+      r.appendChild(u); r.appendChild(w); r.appendChild(zs); lijst.appendChild(r);
+    });
+    if (!n && window.PROGRAMME) lijst.appendChild(el("div", "melding", "Geen sport gevonden voor deze dag met de gekozen instellingen."));
+
+    var lu = P().sources.guide && P().sources.guide.lu_le;
+    $("pied").textContent = "Times = start of the broadcast (Belgian time) · Last updated: " + (lu ? lu.slice(8, 10) + "/" + lu.slice(5, 7) + "/" + lu.slice(0, 4) + " " + lu.slice(11, 16) : "–");
+
+    if (!$("paneel").hidden) return;
+    var doel = null;
+    if (focusLijst) doel = lijst.querySelector(".rij") || strip.querySelector("[aria-pressed=true]");
+    else if (sleutel) {
+      [].forEach.call(document.querySelectorAll("#page [data-k]"), function (e) { if (e.getAttribute("data-k") === sleutel) doel = doel || e; });
+      doel = doel || lijst.querySelector(".rij") || strip.querySelector("[aria-pressed=true]");
+      lijst.scrollTop = boven;
+    } else lijst.scrollTop = boven;
+    if (doel) focus(doel);
+  }
+
+  function focus(e) {
+    try { e.focus({ preventScroll: true }); } catch (x) { e.focus(); }
+    if (e.scrollIntoView) e.scrollIntoView({ block: "center", inline: "center" });
+  }
+  function kies(d, naarLijst) {
+    dag = d; $("lijst").scrollTop = 0; teken(naarLijst);
+    var s = $("dagen").querySelector("[aria-pressed=true]");
+    if (s && s.scrollIntoView) s.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+
+  // ------------------------------------------------------- Réglages
+  function sectie(titel, uitleg) {
+    var p = $("paneel"), c = el("div", "chips");
+    p.appendChild(el("h2", "", titel));
+    if (uitleg) p.appendChild(el("p", "", uitleg));
+    p.appendChild(c);
+    return c;
+  }
+  function chip(c, tekst, aan, klik) {
+    var b = el("button", aan === null ? "actie" : "", tekst);
+    b.type = "button"; b.setAttribute("data-k", "c" + tekst);
+    if (aan !== null) b.setAttribute("aria-pressed", !!aan);
+    b.onclick = function () { klik(b); };
+    c.appendChild(b);
+    return b;
+  }
+  function wissel(kaart, sleutel, alles) {
+    return function (b) {
+      var aan = b.getAttribute("aria-pressed") === "true";
+      kaart[sleutel] = aan ? 0 : 1; bewaar();
+      if (alles) tekenPaneel(b.getAttribute("data-k")); else b.setAttribute("aria-pressed", !aan);
+    };
+  }
+  function tekenPaneel(sleutel) {
+    var p = $("paneel"), boven = p.scrollTop, c, sporten = {}, zenders = {}; p.innerHTML = "";
+    c = sectie("Instellingen", "De keuzes blijven bewaard op dit toestel.");
+    var eerste = chip(c, "← Terug naar het programma", null, sluit);
+
+    c = sectie("Zendergroepen", "Alleen bij Pickx Sports en DAZN meldt Proximus of een uitzending live is.");
+    GROEPEN.forEach(function (g) { chip(c, g[1], keuze.groepen[g[0]], wissel(keuze.groepen, g[0], true)); });
+    c = sectie("Taal van de zender");
+    TALEN.forEach(function (g) { chip(c, g[1], keuze.talen[g[0]], wissel(keuze.talen, g[0], true)); });
+
+    P().items.forEach(function (x) {
+      sporten[x.sport] = 1;
+      x.z.forEach(function (z) { if (z.nr && zenderBasis(z)) zenders[zid(z)] = z; });
+    });
+    sporten = Object.keys(sporten).sort();
+    c = sectie("Sporten");
+    function alle(v) { return function (b) { sporten.forEach(function (s) { keuze.sporten[s] = v; }); bewaar(); tekenPaneel(b.getAttribute("data-k")); }; }
+    chip(c, "Alles aan", null, alle(1)); chip(c, "Alles uit", null, alle(0));
+    sporten.forEach(function (s) { chip(c, s, sportAan(s), wissel(keuze.sporten, s)); });
+
+    c = sectie("Zenders", "Zenders met sport in de komende dagen, volgens de gekozen groepen en talen.");
+    Object.keys(zenders).map(function (k) { return zenders[k]; }).sort(function (a, b) { return a.nr - b.nr; })
+      .forEach(function (z) { chip(c, z.nr + " " + z.n + " " + z.l.replace("--", ""), keuze.zenders[zid(z)] !== 0, wissel(keuze.zenders, zid(z))); });
+
+    c = sectie("Scherm");
+    chip(c, "Lichte modus", keuze.licht, function (b) { keuze.licht = keuze.licht ? 0 : 1; bewaar(); thema(); b.setAttribute("aria-pressed", !!keuze.licht); });
+    chip(c, "Standaardinstellingen herstellen", null, function (b) { keuze = kopie(STANDAARD); bewaar(); thema(); tekenPaneel(b.getAttribute("data-k")); });
+
+    p.scrollTop = boven;
+    var doel = eerste;
+    if (sleutel) [].forEach.call(p.querySelectorAll("button"), function (b) { if (b.getAttribute("data-k") === sleutel) doel = b; });
+    focus(doel);
+  }
+  function thema() { document.documentElement.setAttribute("data-theme", keuze.licht ? "licht" : "donker"); }
+  function open() {
+    $("paneel").hidden = false; $("paneel").scrollTop = 0; tekenPaneel();
+    try { history.pushState({ p: 1 }, ""); } catch (e) {}   // la touche Retour ferme les réglages
+  }
+  function dicht() { if ($("paneel").hidden) return; $("paneel").hidden = true; teken(true); }
+  function sluit() { if (history.state && history.state.p) history.back(); else dicht(); }
+  window.addEventListener("popstate", dicht);
+  $("open").onclick = open;
+
+  // --------------------------------------------------- Télécommande
+  var TOETS = { 37: "l", 38: "o", 39: "r", 40: "b", 8: "t", 27: "t", 461: "t", 10009: "t", 166: "t" };
+  var NAAM = { ArrowLeft: "l", ArrowUp: "o", ArrowRight: "r", ArrowDown: "b", Left: "l", Up: "o", Right: "r", Down: "b", Escape: "t", GoBack: "t", BrowserBack: "t", XF86Back: "t" };
+  function buur(van, alle, kant) {
+    // Élément le plus proche dans la direction de la flèche.
+    var a = van.getBoundingClientRect(), beste = null, score = 1e9;
+    alle.forEach(function (e) {
+      if (e === van) return;
+      var b = e.getBoundingClientRect(), v, h;
+      if (!b.width) return;
+      var dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+      if (kant === "l" || kant === "r") {
+        if (Math.abs(dy) > a.height / 2) return;
+        v = kant === "r" ? dx : -dx; h = 0;
+      } else {
+        v = kant === "b" ? dy : -dy; h = Math.max(0, b.left - a.right, a.left - b.right) + Math.abs(b.left - a.left) / 20;
+        if (v < a.height / 2) return;
+        v *= 4;
+      }
+      if (v > 1 && v + h < score) { score = v + h; beste = e; }
+    });
+    return beste;
+  }
+  document.addEventListener("keydown", function (ev) {
+    var k = NAAM[ev.key] || TOETS[ev.keyCode], a = document.activeElement, paneel = !$("paneel").hidden;
+    if (!k) return;
+    if (k === "t") { if (paneel) { ev.preventDefault(); sluit(); } return; }
+    ev.preventDefault();
+    var e, rijen = [].slice.call(document.querySelectorAll("#lijst .rij")), huidig = $("dagen").querySelector("[aria-pressed=true]");
+    if (paneel) {
+      var knoppen = [].slice.call($("paneel").querySelectorAll("button"));
+      e = knoppen.indexOf(a) < 0 ? knoppen[0] : buur(a, knoppen, k);
+      if (e) focus(e); else if (k === "o") $("paneel").scrollTop = 0;
+      return;
+    }
+    var i = rijen.indexOf(a), d = dagen.indexOf(dag);
+    if (k === "l" || k === "r") {
+      if (a === $("open")) { if (k === "l") focus(huidig); return; }
+      d += k === "r" ? 1 : -1;
+      if (d < 0 || d >= dagen.length) return;
+      kies(dagen[d], i >= 0);
+      if (i < 0) focus($("dagen").querySelector("[aria-pressed=true]"));
+    } else if (i >= 0) {
+      e = rijen[i + (k === "b" ? 1 : -1)];
+      if (e) focus(e); else if (k === "o") focus(huidig);
+    } else if (a === $("open")) { if (k === "b") focus(huidig); }
+    else if ($("dagen").contains(a)) { if (k === "o") focus($("open")); else if (rijen[0]) focus(rijen[0]); }
+    else focus(rijen[0] || huidig);
+  });
+
+  // La page peut rester allumée : heure, fins d'émission et nouveau programme.
+  setInterval(function () { if ($("paneel").hidden) teken(); }, 30000);
+  setInterval(function () {
+    var s = document.createElement("script");
+    s.src = "programme.js?t=" + new Date().getTime();
+    s.onload = s.onerror = function () { s.parentNode.removeChild(s); if ($("paneel").hidden) teken(); };
+    document.body.appendChild(s);
+  }, 15 * 60000);
+
+  if (history.state && history.state.p) try { history.replaceState(null, ""); } catch (e) {}
+  thema(); teken(true);
+})();
+</script>
+</body>
+</html>
