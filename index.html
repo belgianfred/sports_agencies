@@ -144,10 +144,10 @@
       hTaal: "Channel language", hSport: "Sports", aan: "All on", uit: "All off", hZender: "Channels",
       uZender: "Channels showing sport in the coming days, for the chosen groups and languages.", hScherm: "Screen", licht: "Light mode", herstel: "Restore default settings" }
   };
-  var GROEPEN = ["pickx", "algemeen", "sport"], TALEN = ["NL", "FR", "XX"];
+  var GROEPEN = ["pickx", "algemeen", "sport"], TALEN = ["FR", "NL", "XX"];
   function T() { return TEKST[keuze.ui] || TEKST.FR; }
   function sportNaam(s) { return T().sporten[s] || s; }
-  var STANDAARD = { groepen: { pickx: 1, algemeen: 1, sport: 0 }, talen: { NL: 1, FR: 0, XX: 0 }, sporten: { "Samenvattingen en magazines": 0 }, zenders: {}, licht: 0, ui: "FR" };
+  var STANDAARD = { groepen: { pickx: 1, algemeen: 1, sport: 0 }, talen: { FR: 1, NL: 1, XX: 0 }, sporten: { "Samenvattingen en magazines": 0 }, zenders: {}, licht: 0, ui: "FR" };
 
   function $(id) { return document.getElementById(id); }
   function kopie(o) { return JSON.parse(JSON.stringify(o)); }
