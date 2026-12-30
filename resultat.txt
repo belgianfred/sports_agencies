@@ -1,23 +1,27 @@
 Page du guide : code 200 | adresse finale https://tv.pickx.be/nl/televisie/tv-gids
 Titre : TV Gids van vandaag & morgen | Pickx Proximus
-Chaîne cherchée : VRT 1 | réponses reçues : 21
-Chaîne cherchée : VTM 2 | réponses reçues : 21
-Chaîne cherchée : Eurosport 1 N | réponses reçues : 22
-Chaîne cherchée : Pickx+ Sports 1 N | réponses reçues : 24
-Chaîne cherchée : DAZN Pro League 1 N | réponses reçues : 25
+Chaîne cherchée : VRT 1 | réponses reçues : 25
+Chaîne cherchée : VTM 2 | réponses reçues : 25
+Chaîne cherchée : Eurosport 1 N | réponses reçues : 26
+Chaîne cherchée : Pickx+ Sports 1 N | réponses reçues : 28
+Chaîne cherchée : DAZN Pro League 1 N | réponses reçues : 29
 
 === Adresses de données ===
 200 GET https://assets.pickx.be/static/proximus/scrubber/config.json | 304 octets | 1 programmes
-200 GET https://smetrics.proximus.be/id?d_visid_ver=5.5.0&d_fieldgroup=A&mcorgid=84930DFF561D0A627F000101%40AdobeOrg&mid=76115668848043499491870342649162122070&ts=1798213651168 | 48 octets | 0 programmes
+200 GET https://cdn.cookielaw.org/consent/e581b9c0-d1ee-4261-9da3-1a10f7b42359/e581b9c0-d1ee-4261-9da3-1a10f7b42359.json | 3769 octets | 0 programmes
+200 GET https://cdn.cookielaw.org/consent/e581b9c0-d1ee-4261-9da3-1a10f7b42359/214fc32f-487f-46f5-b76e-976ba2a665de/nl.json | 108154 octets | 0 programmes
+200 GET https://cdn.cookielaw.org/scripttemplates/202211.1.0/assets/v2/otPcCenter.json | 62228 octets | 0 programmes
+200 GET https://cdn.cookielaw.org/scripttemplates/202211.1.0/assets/otFlat.json | 13178 octets | 0 programmes
+200 GET https://smetrics.proximus.be/id?d_visid_ver=5.5.0&d_fieldgroup=A&mcorgid=84930DFF561D0A627F000101%40AdobeOrg&mid=10463268818077140909200640941641472541&ts=1798632236402 | 48 octets | 0 programmes
 200 GET https://tv.pickx.be/api/auth/session | 2 octets | 0 programmes
 401 GET https://tv.pickx.be/api/auth/sub-account | 58 octets | 0 programmes
-200 GET https://tv.pickx.be/api/session-id | 18 octets | 0 programmes
+200 GET https://tv.pickx.be/api/session-id | 52 octets | 0 programmes
 200 GET https://tv.pickx.be/api/pages?lang=nl | 1615 octets | 0 programmes
-200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/CONFIG/SERVERS?status=ACTIVE | 13593 octets | 0 programmes
-200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/CONFIG/APP | 2389 octets | 0 programmes
 200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/TRAY/LIVECHANNELS?filter_regionId=4&filter_technicalPackages=136%2C145%2C154%2C160%2C193%2C196%2C214%2C217%2C223%2C226%2C232&filter_isAdult=false&from=0&sortOrder=asc | 294300 octets | 100 programmes
+200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/CONFIG/APP | 2389 octets | 0 programmes
+200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/CONFIG/SERVERS?status=ACTIVE | 13593 octets | 0 programmes
 200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/MENU/menu | 1633 octets | 0 programmes
-200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/TRAY/EPG?filter_startTime=1798153200000&filter_endTime=1798239599999&filter_channelIds=1144&metasubset=epg_small | 83639 octets | 57 programmes
+200 GET https://api.prod-ntvbe.tvapi-web.pickx.be/AGL/1.5/A/NLD/WEB/PXS/TRAY/EPG?filter_startTime=1798585200000&filter_endTime=1798671599999&filter_channelIds=1146&metasubset=epg_small | 59580 octets | 38 programmes
 
 === Guide TV : 17 réponses avec des programmes ===
 - GET https://assets.pickx.be/static/proximus/scrubber/config.json
@@ -30,22 +34,26 @@ Chaîne cherchée : DAZN Pro League 1 N | réponses reçues : 25
   Relecture sans navigateur : code 200 | 100 programmes
 
 === Catégories trouvées sur 546 programmes ===
-77 x .subcategory = Sports
-76 x .subcategory = Kids
-54 x .subcategory = Serie
-45 x .subcategory = Show
-28 x .subcategory = Music
-26 x .subcategory = Other
+86 x .subcategory = Sports
+73 x .subcategory = Kids
+57 x .subcategory = Serie
+43 x .subcategory = Show
+21 x .subcategory = Music
+20 x .subcategory = Other
 14 x .subcategory = News
+10 x .subcategory = Advertising
+10 x .subcategory = Documentary
 9 x .subcategory = Magazine
-9 x .subcategory = Movies
-8 x .subcategory = Advertising
-5 x .subcategory = Documentary
+8 x .subcategory = Movies
 
 === Sport et direct ===
-{"airingEndTime": 1798213500000, "airingStartTime": 1798200900000, "contentId": 40917082, "contentType": "PROGRAM", "copyProtections": [{"securityCode": "01", "securityOption": "00000000"}, {"securityCode": "02", "securityOption": "00000001"}, {"securityCode": "03", "securityOption": "00000000"}, {"securityCode": "04", "securityOption": "00000001"}], "duration": 12600, "extendedMetadata": {"cuTV_BlacklistDelay": 0, "cuTV_BlacklistGracePeriod": 0, "cuTV_IsBlacklisted": false, "images": {"landscapeBackground": "250_250_F0DF4BA207BBA02B04DD07996168382B.jpg", "landscapePoster": "250_250_F0DF4BA207BBA02B04DD07996168382B.jpg"}, "supportForHearingImpaired": false, "supportForVisuallyImpaired": fals
-{"airingEndTime": 1798213500000, "airingStartTime": 1798200900000, "contentId": 40917142, "contentType": "PROGRAM", "copyProtections": [{"securityCode": "01", "securityOption": "00000000"}, {"securityCode": "02", "securityOption": "00000001"}, {"securityCode": "03", "securityOption": "00000000"}, {"securityCode": "04", "securityOption": "00000001"}], "duration": 12600, "extendedMetadata": {"cuTV_BlacklistDelay": 0, "cuTV_BlacklistGracePeriod": 0, "cuTV_IsBlacklisted": false, "images": {"landscapeBackground": "250_250_F0DF4BA207BBA02B04DD07996168382B.jpg", "landscapePoster": "250_250_F0DF4BA207BBA02B04DD07996168382B.jpg"}, "supportForHearingImpaired": false, "supportForVisuallyImpaired": fals
-{"airingEndTime": 1798218240000, "airingStartTime": 1798216800000, "contentId": 40898293, "contentType": "PROGRAM", "copyProtections": [{"securityCode": "01", "securityOption": "00000000"}, {"securityCode": "02", "securityOption": "00000001"}, {"securityCode": "03", "securityOption": "00000000"}, {"securityCode": "04", "securityOption": "00000001"}], "duration": 1440, "extendedMetadata": {"cuTV_BlacklistDelay": 604800, "cuTV_BlacklistGracePeriod": 900, "cuTV_IsBlacklisted": false, "images": {"landscapeBackground": "250_250_C11FF25D5B83EE6B690AE17D1817E3CB.jpg", "landscapePoster": "250_250_C11FF25D5B83EE6B690AE17D1817E3CB.jpg"}, "supportForHearingImpaired": true, "supportForVisuallyImpaired":
+{"airingEndTime": 1798656300000, "airingStartTime": 1798651200000, "contentId": 41062003, "contentType": "PROGRAM", "copyProtections": [{"securityCode": "01", "securityOption": "00000000"}, {"securityCode": "02", "securityOption": "00000001"}, {"securityCode": "03", "securityOption": "00000000"}, {"securityCode": "04", "securityOption": "00000001"}], "duration": 5100, "episodeTitle": "LIVE: Superprestige Vrouwen Diegem", "extendedMetadata": {"cuTV_BlacklistDelay": 0, "cuTV_BlacklistGracePeriod": 0, "cuTV_IsBlacklisted": false, "images": {"landscapeBackground": "250_250_7462D174787B996F0E5DEC22EC6EB9E1.jpg", "landscapePoster": "250_250_7462D174787B996F0E5DEC22EC6EB9E1.jpg"}, "supportForHearin
+{"airingEndTime": 1798656300000, "airingStartTime": 1798651200000, "contentId": 41067679, "contentType": "PROGRAM", "copyProtections": [{"securityCode": "01", "securityOption": "00000000"}, {"securityCode": "02", "securityOption": "00000001"}, {"securityCode": "03", "securityOption": "00000000"}, {"securityCode": "04", "securityOption": "00000001"}], "duration": 5100, "extendedMetadata": {"cuTV_BlacklistDelay": 0, "cuTV_BlacklistGracePeriod": 0, "cuTV_IsBlacklisted": false, "images": {"landscapeBackground": "250_250_7462D174787B996F0E5DEC22EC6EB9E1.jpg", "landscapePoster": "250_250_7462D174787B996F0E5DEC22EC6EB9E1.jpg"}, "supportForHearingImpaired": false, "supportForVisuallyImpaired": false
+{"airingEndTime": 1798656300000, "airingStartTime": 1798651200000, "contentId": 41067736, "contentType": "PROGRAM", "copyProtections": [{"securityCode": "01", "securityOption": "00000000"}, {"securityCode": "02", "securityOption": "00000001"}, {"securityCode": "03", "securityOption": "00000000"}, {"securityCode": "04", "securityOption": "00000001"}], "duration": 5100, "extendedMetadata": {"cuTV_BlacklistDelay": 0, "cuTV_BlacklistGracePeriod": 0, "cuTV_IsBlacklisted": false, "images": {"landscapeBackground": "250_250_7462D174787B996F0E5DEC22EC6EB9E1.jpg", "landscapePoster": "250_250_7462D174787B996F0E5DEC22EC6EB9E1.jpg"}, "supportForHearingImpaired": false, "supportForVisuallyImpaired": false
+{"airingEndTime": 1798662600000, "airingStartTime": 1798651200000, "contentId": 41050219, "contentType": "PROGRAM", "copyProtections": [{"securityCode": "01", "securityOption": "00000000"}, {"securityCode": "02", "securityOption": "00000001"}, {"securityCode": "03", "securityOption": "00000000"}, {"securityCode": "04", "securityOption": "00000001"}], "duration": 11400, "extendedMetadata": {"cuTV_BlacklistDelay": 604800, "cuTV_BlacklistGracePeriod": 900, "cuTV_IsBlacklisted": false, "images": {"landscapeBackground": "250_250_4274CDCEBF6ED5A194E28867C7DC6590.jpg", "landscapePoster": "250_250_4274CDCEBF6ED5A194E28867C7DC6590.jpg"}, "supportForHearingImpaired": true, "supportForVisuallyImpaired"
+{"airingEndTime": 1798663500000, "airingStartTime": 1798656300000, "contentId": 41062006, "contentType": "PROGRAM", "copyProtections": [{"securityCode": "01", "securityOption": "00000000"}, {"securityCode": "02", "securityOption": "00000001"}, {"securityCode": "03", "securityOption": "00000000"}, {"securityCode": "04", "securityOption": "00000001"}], "duration": 7200, "episodeTitle": "LIVE: Superprestige Diegem Mannen", "extendedMetadata": {"cuTV_BlacklistDelay": 0, "cuTV_BlacklistGracePeriod": 0, "cuTV_IsBlacklisted": false, "images": {"landscapeBackground": "250_250_F0DF4BA207BBA02B04DD07996168382B.jpg", "landscapePoster": "250_250_F0DF4BA207BBA02B04DD07996168382B.jpg"}, "supportForHearing
+{"airingEndTime": 1798663500000, "airingStartTime": 1798656300000, "contentId": 41067682, "contentType": "PROGRAM", "copyProtections": [{"securityCode": "01", "securityOption": "00000000"}, {"securityCode": "02", "securityOption": "00000001"}, {"securityCode": "03", "securityOption": "00000000"}, {"securityCode": "04", "securityOption": "00000001"}], "duration": 7200, "extendedMetadata": {"cuTV_BlacklistDelay": 0, "cuTV_BlacklistGracePeriod": 0, "cuTV_IsBlacklisted": false, "images": {"landscapeBackground": "250_250_F0DF4BA207BBA02B04DD07996168382B.jpg", "landscapePoster": "250_250_F0DF4BA207BBA02B04DD07996168382B.jpg"}, "supportForHearingImpaired": false, "supportForVisuallyImpaired": false
+{"airingEndTime": 1798663500000, "airingStartTime": 1798656300000, "contentId": 41067739, "contentType": "PROGRAM", "copyProtections": [{"securityCode": "01", "securityOption": "00000000"}, {"securityCode": "02", "securityOption": "00000001"}, {"securityCode": "03", "securityOption": "00000000"}, {"securityCode": "04", "securityOption": "00000001"}], "duration": 7200, "extendedMetadata": {"cuTV_BlacklistDelay": 0, "cuTV_BlacklistGracePeriod": 0, "cuTV_IsBlacklisted": false, "images": {"landscapeBackground": "250_250_F0DF4BA207BBA02B04DD07996168382B.jpg", "landscapePoster": "250_250_F0DF4BA207BBA02B04DD07996168382B.jpg"}, "supportForHearingImpaired": false, "supportForVisuallyImpaired": false
 {"allowCPVR": false, "broadcasterName": "", "callLetter": "CL0060", "channelCollector": {"callLetter": "CL0060", "channelCollectorSecurity": [], "channelRefNumber": "1087", "dmaMarketRank": 0, "isChannelObserved": false, "isEnabled": true}, "channelId": 1087, "channelLanguage": "fra", "channelName": "Eurosport 1 F", "channelType": "LIVE", "contentType": "LIVE", "defaultChannelNumber": 130, "disallowBasicDTV": false, "extendedMetadata": {"BEPexternalId": "UID50077,UID50212", "distributionNetworks": "PXS,TGO,BTV", "mappedBEPUIDs": {"HD_IPTV": "UID50212", "SD_IPTV": "UID50077"}, "shortName": "EuSp1F", "targetADVInactivityPeriod": 0}, "externalId": "NTV1087", "geoFencedZipCodes": [], "isADVAllow
 {"allowCPVR": false, "broadcasterName": "", "callLetter": "CL0094", "channelCollector": {"callLetter": "CL0094", "channelCollectorSecurity": [], "channelRefNumber": "1221", "dmaMarketRank": 0, "isChannelObserved": false, "isEnabled": true}, "channelId": 1221, "channelLanguage": "nld", "channelName": "Eurosport 2 N", "channelType": "LIVE", "contentType": "LIVE", "defaultChannelNumber": 381, "disallowBasicDTV": false, "extendedMetadata": {"BEPexternalId": "UID2358,UID50269", "distributionNetworks": "PXS,BTV", "mappedBEPUIDs": {"HD_IPTV": "UID2358", "SD_IPTV": "UID50269"}, "shortName": "EuSp2N", "targetADVInactivityPeriod": 0}, "externalId": "NTV1221", "geoFencedZipCodes": [], "isADVAllowed": t
 {"allowCPVR": false, "broadcasterName": "", "callLetter": "CL0095", "channelCollector": {"callLetter": "CL0095", "channelCollectorSecurity": [], "channelRefNumber": "1088", "dmaMarketRank": 0, "isChannelObserved": false, "isEnabled": true}, "channelId": 1088, "channelLanguage": "fra", "channelName": "Eurosport 2 F", "channelType": "LIVE", "contentType": "LIVE", "defaultChannelNumber": 131, "disallowBasicDTV": false, "extendedMetadata": {"BEPexternalId": "UID2357,UID50090", "distributionNetworks": "PXS,TGO,BTV", "mappedBEPUIDs": {"HD_IPTV": "UID2357", "SD_IPTV": "UID50090"}, "shortName": "EuSp2F", "targetADVInactivityPeriod": 0}, "externalId": "NTV1088", "geoFencedZipCodes": [], "isADVAllowed
